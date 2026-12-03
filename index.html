@@ -76,6 +76,8 @@
   footer { padding:24px 0 34px; color:#e3f6ee; font-size:.88em; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
   footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center; }
   footer .brand { color:#fff; }
+  footer .xlink { color:#fff; font-weight:700; text-decoration:none; border-bottom:2px solid #f2c14e; padding-bottom:1px; }
+  footer .xlink:hover { color:#f2c14e; }
   footer .brand img { width:26px; height:26px; }
 
   /* wide soft rings, like ripples on water or fields seen from above */
@@ -86,6 +88,7 @@
 
   .hero { background:radial-gradient(circle at 0 0,transparent 110px 162px,rgba(14,138,100,0.085) 162px 214px,transparent 214px 266px,rgba(14,138,100,0.066) 266px 318px,transparent 318px 370px,rgba(14,138,100,0.048) 370px 422px,transparent 422px 474px,rgba(14,138,100,0.029) 474px 526px),linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
 
+  @media (max-width:520px){ .nav .links a:last-child { display:none; } }
   @media (max-width:760px){
     .hero:after { width:100%; top:auto; height:90px; clip-path:none; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%) !important; }
     .hero .wrap { padding:34px 20px 120px; }
@@ -98,7 +101,7 @@
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="34" height="34"> Vizhai Nilam</a>
-    <nav class="links"><a href="#apps">Apps</a><a href="#about">About</a></nav>
+    <nav class="links"><a href="#apps">Apps</a><a href="#about">About</a><a href="https://x.com/vizhai_nilam" target="_blank" rel="noopener" aria-label="Vizhai Nilam on X">@vizhai_nilam</a></nav>
   </div>
 </header>
 
@@ -177,6 +180,7 @@
 <footer>
   <div class="wrap">
     <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="26" height="26"> © Vizhai Nilam</a>
+    <a class="xlink" href="https://x.com/vizhai_nilam" target="_blank" rel="noopener">Follow on X: @vizhai_nilam</a>
     <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
   </div>
 </footer>
