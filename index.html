@@ -30,7 +30,7 @@
 
   /* hero: light on the left, a slim emerald panel on the right */
   .hero { position:relative; overflow:hidden; background:linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
-  .hero:after { content:""; position:absolute; top:0; bottom:0; right:0; width:34%; background:linear-gradient(160deg,var(--deep),var(--night)); clip-path:polygon(32% 0,100% 0,100% 100%,0 100%); }
+  .hero:after { content:""; position:absolute; top:0; bottom:0; right:0; width:34%; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); clip-path:polygon(32% 0,100% 0,100% 100%,0 100%); }
   .hero .wrap { position:relative; z-index:2; padding:42px 20px 64px; }
   .hero-text { max-width:620px; }
   .hero-logo { position:absolute; z-index:3; right:56px; top:50%; transform:translateY(-50%); width:150px; height:150px; filter:drop-shadow(0 12px 22px rgba(0,0,0,.35)); }
@@ -59,6 +59,7 @@
   .app.okin .art { background:linear-gradient(160deg,#1c1530,#3a2a52); }
   .body { padding:22px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .tag { align-self:flex-start; font-size:.72em; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--deep); background:var(--mist); padding:3px 10px; border-radius:999px; }
+  .tag.soon { background:var(--gold); color:#3b2a00; }
   .app h3 { margin:2px 0 0; font-size:1.3rem; letter-spacing:-.3px; }
   .app p { margin:0; color:var(--muted); }
   .go { margin-top:auto; padding-top:10px; font-weight:700; color:var(--emerald); }
@@ -72,13 +73,21 @@
   .val b { display:block; margin-bottom:4px; font-size:1.05rem; }
   .val p { margin:0; color:var(--muted); font-size:.95em; }
 
-  footer { padding:24px 0 34px; color:#cfe6da; font-size:.88em; background:var(--night); }
+  footer { padding:24px 0 34px; color:#e3f6ee; font-size:.88em; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
   footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center; }
   footer .brand { color:#fff; }
   footer .brand img { width:26px; height:26px; }
 
+  /* wide soft rings, like ripples on water or fields seen from above */
+  .hero:after { background:radial-gradient(circle at 100% 0,transparent 120px 176px,rgba(255,255,255,0.070) 176px 232px,transparent 232px 288px,rgba(255,255,255,0.055) 288px 344px,transparent 344px 400px,rgba(255,255,255,0.039) 400px 456px,transparent 456px 512px,rgba(255,255,255,0.024) 512px 568px),linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
+  footer { background:radial-gradient(circle at 100% 100%,transparent 120px 176px,rgba(255,255,255,0.060) 176px 232px,transparent 232px 288px,rgba(255,255,255,0.047) 288px 344px,transparent 344px 400px,rgba(255,255,255,0.034) 400px 456px,transparent 456px 512px,rgba(255,255,255,0.020) 512px 568px),linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%); }
+  #apps { background:radial-gradient(circle at 100% 0,transparent 120px 176px,rgba(14,138,100,0.085) 176px 232px,transparent 232px 288px,rgba(14,138,100,0.066) 288px 344px,transparent 344px 400px,rgba(14,138,100,0.034) 400px 456px,transparent 456px 512px,rgba(14,138,100,0.020) 512px 568px),var(--pearl); }
+  .alt { background:radial-gradient(circle at 0 100%,transparent 120px 176px,rgba(14,138,100,0.085) 176px 232px,transparent 232px 288px,rgba(14,138,100,0.066) 288px 344px,transparent 344px 400px,rgba(14,138,100,0.034) 400px 456px,transparent 456px 512px,rgba(14,138,100,0.020) 512px 568px),var(--mist); }
+
+  .hero { background:radial-gradient(circle at 0 0,transparent 110px 162px,rgba(14,138,100,0.085) 162px 214px,transparent 214px 266px,rgba(14,138,100,0.066) 266px 318px,transparent 318px 370px,rgba(14,138,100,0.048) 370px 422px,transparent 422px 474px,rgba(14,138,100,0.029) 474px 526px),linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
+
   @media (max-width:760px){
-    .hero:after { width:100%; top:auto; height:90px; clip-path:none; background:linear-gradient(90deg,var(--deep),var(--night)); }
+    .hero:after { width:100%; top:auto; height:90px; clip-path:none; background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%) !important; }
     .hero .wrap { padding:34px 20px 120px; }
     .hero-logo { top:auto; bottom:-8px; right:20px; transform:none; width:96px; height:96px; }
   }
@@ -117,16 +126,6 @@
       <p class="sec-sub">Tap an app to see what it does and find its download link and privacy policy.</p>
       <div class="apps">
 
-        <a class="app okin" href="https://okinthelamplighter.vizhai-nilam.com/" aria-label="Open the Okin the Lamplighter page">
-          <div class="art"><img src="images/okin-icon.png" alt="Okin the Lamplighter game icon" width="100" height="100"></div>
-          <div class="body">
-            <span class="tag">Game · Android</span>
-            <h3>Okin the Lamplighter</h3>
-            <p>A pixel-art platformer. Help young miner Okin relight the lamps of a lost mountain city across ten long levels. No adverts, no accounts, fully offline.</p>
-            <div class="go">View the game <span>→</span></div>
-          </div>
-        </a>
-
         <a class="app" href="https://expenso.vizhai-nilam.co.in/" aria-label="Open the ExpensO page">
           <div class="art"><img src="images/expenso-icon.png" alt="ExpensO app icon" width="100" height="100"></div>
           <div class="body">
@@ -144,6 +143,16 @@
             <h3>The Snake</h3>
             <p>A retro take on the classic Snake, with 30 challenge levels, a daily challenge, snake skins and colour themes. Free, with no account.</p>
             <div class="go">View the game <span>→</span></div>
+          </div>
+        </a>
+
+        <a class="app okin" href="https://okinthelamplighter.vizhai-nilam.com/" aria-label="Open the Okin the Lamplighter page">
+          <div class="art"><img src="images/okin-icon.png" alt="Okin the Lamplighter game icon" width="100" height="100"></div>
+          <div class="body">
+            <span class="tag soon">Game · Coming soon</span>
+            <h3>Okin the Lamplighter</h3>
+            <p>A pixel-art platformer. Help young miner Okin relight the lamps of a lost mountain city across ten long levels. Coming soon to Android.</p>
+            <div class="go">Peek at the game <span>→</span></div>
           </div>
         </a>
 
