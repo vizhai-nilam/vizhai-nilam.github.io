@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vizhai Nilam — Independent app developer</title>
-<meta name="description" content="Vizhai Nilam builds focused, privacy-friendly mobile apps and games. Explore The Snake, ExpensO and more.">
+<meta name="description" content="Vizhai Nilam builds focused, privacy-friendly mobile apps and games. Explore Okin the Lamplighter, The Snake, ExpensO and more.">
 <meta name="color-scheme" content="light">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
   :root {
-    --pearl:#f8fbf9; --mist:#e3f1ea; --mist2:#d3e8de;
-    --ink:#10302a; --muted:#4d6a61; --line:#cfe3d9; --card:#ffffff;
-    --emerald:#0e8a64; --deep:#0a5c45; --glow:rgba(14,138,100,.16);
-    --shadow:0 1px 2px rgba(10,92,69,.06), 0 14px 34px rgba(10,92,69,.10);
+    --pearl:#f7fbf8; --mist:#e6f2eb; --mist2:#cfe6da;
+    --ink:#0d2a23; --muted:#40594f; --line:#c3dccf; --card:#ffffff;
+    --emerald:#0e8a64; --deep:#0a5c45; --night:#073b2e; --gold:#f2c14e;
+    --shadow:0 1px 2px rgba(10,92,69,.08), 0 12px 28px rgba(10,92,69,.12);
   }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; }
@@ -19,49 +20,50 @@
   a { color:inherit; }
   .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
 
-  /* nav */
-  header.nav { position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.3) blur(12px); background:rgba(248,251,249,.85); border-bottom:1px solid var(--line); }
+  /* nav: light */
+  header.nav { position:sticky; top:0; z-index:10; backdrop-filter:saturate(1.3) blur(12px); background:rgba(247,251,248,.9); border-bottom:1px solid var(--line); }
   .nav .wrap { display:flex; align-items:center; justify-content:space-between; height:60px; }
   .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:.2px; text-decoration:none; color:var(--deep); }
-  .logo { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--emerald),var(--deep)); display:grid; place-items:center; color:#fff; font-weight:800; font-size:15px; }
+  .brand img { width:34px; height:34px; display:block; }
   .links a { text-decoration:none; color:var(--muted); font-weight:600; margin-left:22px; font-size:.95em; }
   .links a:hover { color:var(--deep); }
 
-  /* hero */
-  .hero { position:relative; overflow:hidden; background:radial-gradient(800px 380px at 90% -10%, var(--mist2), transparent 62%), radial-gradient(640px 320px at 0% 0%, var(--mist), transparent 60%), var(--pearl); }
-  .hero .wrap { padding:84px 20px 76px; }
-  .eyebrow { display:inline-block; font-size:.8em; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--deep); background:var(--mist); border:1px solid var(--line); padding:5px 12px; border-radius:999px; }
-  h1 { font-size:clamp(2.2rem,6vw,3.8rem); line-height:1.08; margin:18px 0 16px; letter-spacing:-1px; max-width:16ch; color:var(--ink); }
-  h1 span { background:linear-gradient(90deg,var(--emerald),var(--deep)); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .lead { font-size:1.15rem; color:var(--muted); max-width:56ch; margin:0 0 30px; }
+  /* hero: light on the left, a slim emerald panel on the right */
+  .hero { position:relative; overflow:hidden; background:linear-gradient(120deg,var(--pearl) 0%,var(--mist) 62%,var(--mist) 100%); }
+  .hero:after { content:""; position:absolute; top:0; bottom:0; right:0; width:34%; background:linear-gradient(160deg,var(--deep),var(--night)); clip-path:polygon(32% 0,100% 0,100% 100%,0 100%); }
+  .hero .wrap { position:relative; z-index:2; padding:42px 20px 64px; }
+  .hero-text { max-width:620px; }
+  .hero-logo { position:absolute; z-index:3; right:56px; top:50%; transform:translateY(-50%); width:150px; height:150px; filter:drop-shadow(0 12px 22px rgba(0,0,0,.35)); }
+  .eyebrow { display:inline-block; font-size:.8em; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:var(--deep); background:#fff; border:1px solid var(--line); padding:5px 12px; border-radius:999px; }
+  h1 { font-size:clamp(2.2rem,6vw,3.6rem); line-height:1.08; margin:16px 0 14px; letter-spacing:-1px; max-width:16ch; color:var(--ink); }
+  h1 span { color:var(--emerald); }
+  .lead { font-size:1.12rem; color:var(--muted); max-width:52ch; margin:0 0 26px; }
   .btn { display:inline-block; padding:13px 26px; border-radius:12px; font-weight:700; text-decoration:none; transition:transform .15s, box-shadow .15s; }
-  .btn.primary { background:linear-gradient(135deg,var(--emerald),var(--deep)); color:#fff; box-shadow:0 8px 22px var(--glow); }
+  .btn.primary { background:var(--deep); color:#fff; box-shadow:0 8px 20px rgba(10,92,69,.25); }
   .btn:hover { transform:translateY(-2px); }
-  .stats { display:flex; flex-wrap:wrap; gap:34px; margin-top:44px; }
-  .stat b { display:block; font-size:1.6rem; letter-spacing:-.5px; color:var(--deep); }
+  .stats { display:flex; flex-wrap:wrap; gap:30px; margin-top:36px; }
+  .stat b { display:block; font-size:1.5rem; letter-spacing:-.5px; color:var(--deep); }
   .stat span { color:var(--muted); font-size:.9em; }
 
-  section { padding:72px 0; }
+  section { padding:64px 0; }
   .alt { background:var(--mist); border-top:1px solid var(--line); }
   h2 { font-size:clamp(1.6rem,4vw,2.2rem); letter-spacing:-.5px; margin:0 0 8px; color:var(--ink); }
-  .sec-sub { color:var(--muted); margin:0 0 34px; max-width:60ch; }
+  .sec-sub { color:var(--muted); margin:0 0 30px; max-width:60ch; }
 
   /* app cards */
-  .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+  .apps { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:22px; }
   .app { display:flex; flex-direction:column; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; text-decoration:none; box-shadow:var(--shadow); transition:transform .2s, border-color .2s; }
   .app:hover { transform:translateY(-5px); border-color:var(--emerald); }
-  .art { height:170px; display:grid; place-items:center; background:linear-gradient(160deg,var(--mist) 0%, var(--pearl) 100%); border-bottom:1px solid var(--line); }
-  .art img { width:104px; height:104px; border-radius:24px; box-shadow:0 10px 24px rgba(10,92,69,.22); display:block; }
+  .art { height:160px; display:grid; place-items:center; background:linear-gradient(160deg,var(--mist) 0%, #fff 100%); border-bottom:1px solid var(--line); }
+  .art img { width:100px; height:100px; border-radius:22px; box-shadow:0 10px 24px rgba(10,92,69,.22); display:block; }
+  .app.okin .art { background:linear-gradient(160deg,#1c1530,#3a2a52); }
   .body { padding:22px 22px 24px; display:flex; flex-direction:column; gap:8px; flex:1; }
   .tag { align-self:flex-start; font-size:.72em; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--deep); background:var(--mist); padding:3px 10px; border-radius:999px; }
-  .app h3 { margin:2px 0 0; font-size:1.35rem; letter-spacing:-.3px; }
+  .app h3 { margin:2px 0 0; font-size:1.3rem; letter-spacing:-.3px; }
   .app p { margin:0; color:var(--muted); }
   .go { margin-top:auto; padding-top:10px; font-weight:700; color:var(--emerald); }
   .go span { transition:margin .2s; }
   .app:hover .go span { margin-left:6px; }
-  .soon { border-style:dashed; box-shadow:none; background:transparent; align-items:center; justify-content:center; text-align:center; padding:40px 24px; color:var(--muted); min-height:200px; }
-  .soon:hover { transform:none; border-color:var(--line); }
-  .soon b { color:var(--ink); font-size:1.1rem; }
 
   /* values */
   .vals { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:18px; }
@@ -70,61 +72,23 @@
   .val b { display:block; margin-bottom:4px; font-size:1.05rem; }
   .val p { margin:0; color:var(--muted); font-size:.95em; }
 
-  footer { padding:26px 0 40px; color:var(--muted); font-size:.88em; border-top:1px solid var(--line); background:var(--pearl); }
-  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; }
-  footer a { text-decoration:none; } footer a:hover { text-decoration:underline; color:var(--deep); }
-  @media (max-width:560px){ .hero .wrap{padding:56px 20px 52px} }
+  footer { padding:24px 0 34px; color:#cfe6da; font-size:.88em; background:var(--night); }
+  footer .wrap { display:flex; flex-wrap:wrap; gap:10px 24px; justify-content:space-between; align-items:center; }
+  footer .brand { color:#fff; }
+  footer .brand img { width:26px; height:26px; }
 
-:root{--pearl:#f4faf6;--mist:#d6ecdf;--mist2:#b9dccb;--ink:#04201a;--muted:#294a3f;--line:#9fc9b6;--emerald:#08785a;--deep:#064634;}
-.sec-sub,.lead,.app p,.val p,.stat span{color:var(--muted)}
-.app,.val{border-width:1.5px;box-shadow:0 2px 0 rgba(6,70,52,.10),0 16px 36px rgba(6,70,52,.16)}
-.tag{background:var(--mist2)}
-.alt{border-top:1.5px solid var(--line)}
-
-/* A: Emerald waves - deep emerald hero with layered waves */
-.hero{background:linear-gradient(135deg,#064634 0%,#0a7a5a 60%,#12a77c 100%);position:relative}
-.hero h1{color:#fff} .hero h1 span{background:linear-gradient(90deg,#b9f5dc,#fff);-webkit-background-clip:text;background-clip:text}
-.hero .lead{color:#d9f4e8} .hero .eyebrow{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.3)}
-.hero .btn.primary{background:#fff;color:#064634;box-shadow:0 10px 26px rgba(0,0,0,.25)}
-.hero .stat b{color:#fff} .hero .stat span{color:#c4eadb}
-.hero .wrap{padding-bottom:130px;position:relative;z-index:2}
-.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;background:rgba(255,255,255,.07)}
-.hero:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:110px;background:
- url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 110' preserveAspectRatio='none'%3E%3Cpath fill='%23f4faf6' d='M0,60 C240,110 480,10 720,50 C960,90 1200,20 1440,60 L1440,110 L0,110Z'/%3E%3Cpath fill='%23ffffff' fill-opacity='.45' d='M0,80 C300,30 600,110 900,70 C1100,45 1300,80 1440,70 L1440,110 L0,110Z'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
-header.nav{background:rgba(6,70,52,.92);border-bottom:0} .brand{color:#fff} .links a{color:#bfe9d8} .links a:hover{color:#fff}
-
-/* hero: three concentric rings (top right) + a smaller set (bottom left) */
-.hero:before{width:600px;height:600px;right:-190px;top:-250px;background:transparent;border-radius:50%;
-  box-shadow:0 0 0 64px rgba(255,255,255,.06),0 0 0 128px rgba(255,255,255,.045),0 0 0 192px rgba(255,255,255,.03)}
-.hero .wrap:before{content:"";position:absolute;left:-210px;bottom:-30px;width:240px;height:240px;border-radius:50%;
-  box-shadow:0 0 0 40px rgba(255,255,255,.05),0 0 0 80px rgba(255,255,255,.035);pointer-events:none}
-/* app cards: deeper layered shadows */
-.app{box-shadow:0 2px 3px rgba(6,70,52,.14),0 14px 28px rgba(6,70,52,.18),0 34px 60px rgba(6,70,52,.22)}
-.app:hover{transform:translateY(-6px);box-shadow:0 3px 4px rgba(6,70,52,.16),0 20px 36px rgba(6,70,52,.22),0 44px 74px rgba(6,70,52,.28)}
-.soon,.soon:hover{box-shadow:none}
-
-
-/* subtle themed texture on the light sections */
-#apps{background:
-  radial-gradient(640px 320px at 100% 0%,rgba(14,138,100,.09),transparent 70%),
-  radial-gradient(520px 280px at 0% 100%,rgba(14,138,100,.08),transparent 70%),
-  radial-gradient(circle,rgba(8,120,90,.17) 1.1px,transparent 1.4px) 0 0/28px 28px,
-  #f4faf6}
-.alt{background:
-  radial-gradient(560px 280px at 0% 0%,rgba(255,255,255,.55),transparent 70%),
-  repeating-linear-gradient(135deg,rgba(8,120,90,.055) 0 2px,transparent 2px 24px),
-  #d6ecdf}
-footer{background:
-  radial-gradient(circle,rgba(8,120,90,.14) 1.1px,transparent 1.4px) 0 0/28px 28px,
-  #f4faf6}
-.soon{background:rgba(244,250,246,.75)}
+  @media (max-width:760px){
+    .hero:after { width:100%; top:auto; height:90px; clip-path:none; background:linear-gradient(90deg,var(--deep),var(--night)); }
+    .hero .wrap { padding:34px 20px 120px; }
+    .hero-logo { top:auto; bottom:-8px; right:20px; transform:none; width:96px; height:96px; }
+  }
 </style>
 </head>
 <body>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo">V</span> Vizhai Nilam</a>
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="34" height="34"> Vizhai Nilam</a>
     <nav class="links"><a href="#apps">Apps</a><a href="#about">About</a></nav>
   </div>
 </header>
@@ -132,26 +96,39 @@ footer{background:
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <span class="eyebrow">Independent app developer</span>
-      <h1>Small apps, <span>built with care.</span></h1>
-      <p class="lead">I design and build focused mobile apps and games: simple to use, quick to start, and respectful of your privacy. No sign-ups, no clutter.</p>
-      <a class="btn primary" href="#apps">Explore my apps</a>
-      <div class="stats">
-        <div class="stat"><b>2</b><span>apps and counting</span></div>
-        <div class="stat"><b>On-device</b><span>your data stays with you</span></div>
-        <div class="stat"><b>100%</b><span>independent</span></div>
+      <div class="hero-text">
+        <span class="eyebrow">Independent app developer</span>
+        <h1>Small apps, <span>built with care.</span></h1>
+        <p class="lead">I design and build focused mobile apps and games: simple to use, quick to start, and respectful of your privacy. No sign-ups, no clutter.</p>
+        <a class="btn primary" href="#apps">Explore my apps</a>
+        <div class="stats">
+          <div class="stat"><b>3</b><span>apps and counting</span></div>
+          <div class="stat"><b>On-device</b><span>your data stays with you</span></div>
+          <div class="stat"><b>100%</b><span>independent</span></div>
+        </div>
       </div>
     </div>
+    <img class="hero-logo" src="images/logo.svg" alt="Vizhai Nilam logo" width="150" height="150">
   </div>
 
   <section id="apps">
     <div class="wrap">
       <h2>My apps</h2>
-      <p class="sec-sub">Tap an app to see what it does, find the download link, and read its privacy policy.</p>
+      <p class="sec-sub">Tap an app to see what it does and find its download link and privacy policy.</p>
       <div class="apps">
 
+        <a class="app okin" href="https://okinthelamplighter.vizhai-nilam.com/" aria-label="Open the Okin the Lamplighter page">
+          <div class="art"><img src="images/okin-icon.png" alt="Okin the Lamplighter game icon" width="100" height="100"></div>
+          <div class="body">
+            <span class="tag">Game · Android</span>
+            <h3>Okin the Lamplighter</h3>
+            <p>A pixel-art platformer. Help young miner Okin relight the lamps of a lost mountain city across ten long levels. No adverts, no accounts, fully offline.</p>
+            <div class="go">View the game <span>→</span></div>
+          </div>
+        </a>
+
         <a class="app" href="https://expenso.vizhai-nilam.co.in/" aria-label="Open the ExpensO page">
-          <div class="art"><img src="images/expenso-icon.png" alt="ExpensO app icon" width="104" height="104"></div>
+          <div class="art"><img src="images/expenso-icon.png" alt="ExpensO app icon" width="100" height="100"></div>
           <div class="body">
             <span class="tag">Finance · Android</span>
             <h3>ExpensO</h3>
@@ -160,9 +137,8 @@ footer{background:
           </div>
         </a>
 
-
         <a class="app" href="https://snake-rtro.vizhai-nilam.co.in/" aria-label="Open The Snake page">
-          <div class="art"><img src="images/the-snake-icon.svg" alt="The Snake app icon" width="104" height="104"></div>
+          <div class="art"><img src="images/the-snake-icon.svg" alt="The Snake app icon" width="100" height="100"></div>
           <div class="body">
             <span class="tag">Game · Android</span>
             <h3>The Snake</h3>
@@ -170,10 +146,6 @@ footer{background:
             <div class="go">View the game <span>→</span></div>
           </div>
         </a>
-
-        <div class="app soon">
-          <div><b>More on the way</b><p>New apps are in the works. Check back soon.</p></div>
-        </div>
 
       </div>
     </div>
@@ -195,8 +167,7 @@ footer{background:
 
 <footer>
   <div class="wrap">
-    <span>© Vizhai Nilam</span>
-    <span><a href="https://snake-rtro.vizhai-nilam.co.in/#privacy">The Snake privacy policy</a></span>
+    <a class="brand" href="#top"><img src="images/logo.svg" alt="" width="26" height="26"> © Vizhai Nilam</a>
     <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
   </div>
 </footer>
